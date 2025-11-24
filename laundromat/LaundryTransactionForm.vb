@@ -12,6 +12,12 @@ Public Class LaundryTransactionForm
         LogHelper.LogActivity("INFO", "Laundry Transaction Form opened")
     End Sub
 
+    Private Sub LaundryTransactionForm_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        ' Exit the entire application when LaundryTransactionForm closes
+        LogHelper.LogActivity("INFO", "Application closing from transaction form")
+        Application.Exit()
+    End Sub
+
     Private Sub InitializePackageTypeComboBox()
         cboPackageType.Items.Clear()
         cboPackageType.Items.Add("Dry Laundry")

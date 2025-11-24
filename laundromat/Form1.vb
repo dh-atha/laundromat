@@ -5,6 +5,12 @@
         LogHelper.LogActivity("INFO", "Application started")
     End Sub
 
+    Private Sub Form1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        ' Exit the entire application when Form1 closes
+        LogHelper.LogActivity("INFO", "Application closing")
+        Application.Exit()
+    End Sub
+
     Private Sub btnLogin_Click(sender As Object, e As EventArgs) Handles btnLogin.Click
         Dim username As String = txtUsername.Text.Trim()
         Dim password As String = txtPassword.Text
